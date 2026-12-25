@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Placeholder from './pages/Placeholder'
+import Search from './pages/Search'
 import Support from './pages/Support'
 
 // نقشه‌ی مسیرهای سایت: هر آدرس کدام صفحه را نشان می‌دهد.
@@ -19,7 +20,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/search" element={<Placeholder title="جستجوی دوره‌ها" part="۴" />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/course/:id" element={<Placeholder title="جزئیات و رزرو دوره" part="۵" />} />
           <Route
             path="/profile"

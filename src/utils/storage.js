@@ -5,6 +5,8 @@ export const KEYS = {
   users: 'ch_users',
   session: 'ch_session',
   reviews: 'ch_reviews',
+  reservations: 'ch_reservations',
+  transactions: 'ch_transactions',
 }
 
 export function readList(key) {
@@ -60,4 +62,46 @@ export async function hashPassword(password, salt) {
   let h = 0x811c9dc5
   for (const b of data) h = Math.imul(h ^ b, 0x01000193) >>> 0
   return `fnv-${h.toString(16)}`
+}
+
+// ---------- رزرو و تراکنش ----------
+// پرداخت واقعی انجام نمی‌شود. برای نمایش در پروفایل، رزرو و یک تراکنش «موفق» ذخیره می‌شود.
+
+export function addReservation({ userId, course, fullName, cardNumber, seats }) {
+  const now = new Date().toISOString()
+  const amount = course.price * seats
+  // فقط ۴ رقم آخر کارت ذخیره می‌شود، نه کل شماره.
+  const cardLast4 = String(cardNumber).slice(-4)
+  const reservation = {
+    id: newId('res'),
+    userId,
+    courseId: course.id,
+    courseTitle: course.title,
+    fullName,
+    seats,
+    amount,
+    cardLast4,
+    paymentStatus: 'پرداخت‌شده',
+    date: now,
+  }
+  const transaction = {
+    id: newId('txn'),
+    userId,
+    reservationId: reservation.id,
+    courseTitle: course.title,
+    amount,
+    status: 'موفق',
+    method: `کارت بانکی تستی (**** ${cardLast4})`,
+    date: now,
+  }
+  writeList(KEYS.reservations, [...readList(KEYS.reservations), reservation])
+  writeList(KEYS.transactions, [...readList(KEYS.transactions), transaction])
+  return reservation
+}
+
+// تعداد صندلی‌های رزروشده‌ی یک دوره (توسط همه‌ی کاربرهای این مرورگر)
+export function reservedSeats(courseId) {
+  return readList(KEYS.reservations)
+    .filter((r) => r.courseId === courseId)
+    .reduce((sum, r) => sum + Number(r.seats || 0), 0)
 }

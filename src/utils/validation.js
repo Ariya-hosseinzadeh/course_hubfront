@@ -57,3 +57,61 @@ export function validateMessage(text, label = 'متن پیام') {
 export function isValid(errors) {
   return Object.values(errors).every((e) => !e)
 }
+
+// ---------- فرم رزرو ----------
+
+export const MAX_SEATS = 10 // حداکثر صندلی در هر رزرو
+export const CARD_LENGTH = 16
+
+// فقط رقم‌های شماره کارت (فاصله و خط تیره حذف، رقم فارسی به انگلیسی)
+export function cardDigits(card) {
+  return toEnglishDigits(card).replace(/\D/g, '')
+}
+
+// الگوریتم Luhn: همان بررسی‌ای که کارت‌های بانکی واقعی با آن ساخته می‌شوند.
+// از راست، یکی در میان رقم‌ها دو برابر می‌شوند؛ جمع کل باید بر ۱۰ بخش‌پذیر باشد.
+export function luhnCheck(digits) {
+  if (!/^\d+$/.test(digits)) return false
+  let sum = 0
+  let double = false
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let d = Number(digits[i])
+    if (double) {
+      d *= 2
+      if (d > 9) d -= 9
+    }
+    sum += d
+    double = !double
+  }
+  return sum % 10 === 0
+}
+
+export function validateCardNumber(card) {
+  const raw = String(card ?? '').trim()
+  if (!raw) return 'شماره کارت را وارد کنید.'
+  if (/[^\d۰-۹٠-٩\s-]/.test(raw)) return 'شماره کارت فقط باید رقم داشته باشد.'
+  const digits = cardDigits(raw)
+  if (digits.length !== CARD_LENGTH) return `شماره کارت باید ${faNumber(CARD_LENGTH)} رقم باشد (الان ${faNumber(digits.length)} رقم است).`
+  if (!luhnCheck(digits)) return 'شماره کارت معتبر نیست. دوباره بررسی کنید.'
+  return ''
+}
+
+// نمایش شماره کارت به شکل چهار رقم چهار رقم: 6037 9900 0000 0006
+export function formatCardNumber(card) {
+  return cardDigits(card)
+    .slice(0, CARD_LENGTH)
+    .replace(/(\d{4})(?=\d)/g, '$1 ')
+}
+
+// available: صندلی‌های خالی دوره. سقف هر رزرو کمترین مقدار بین MAX_SEATS و صندلی خالی است.
+export function validateSeats(seats, available = MAX_SEATS) {
+  const raw = toEnglishDigits(seats).trim()
+  if (!raw) return 'تعداد صندلی را وارد کنید.'
+  if (!/^\d+$/.test(raw)) return 'تعداد صندلی باید عدد صحیح باشد.'
+  const n = Number(raw)
+  const max = Math.min(MAX_SEATS, available)
+  if (max < 1) return 'ظرفیت این دوره تکمیل شده است.'
+  if (n < 1) return 'حداقل ۱ صندلی باید رزرو شود.'
+  if (n > max) return `حداکثر ${faNumber(max)} صندلی قابل رزرو است.`
+  return ''
+}

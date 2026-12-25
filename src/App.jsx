@@ -3,6 +3,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import ScrollToTop from './components/ScrollToTop'
+import CourseDetails from './pages/CourseDetails'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -21,7 +22,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/course/:id" element={<Placeholder title="جزئیات و رزرو دوره" part="۵" />} />
+          <Route path="/course/:id" element={<CourseDetails />} />
           <Route
             path="/profile"
             element={

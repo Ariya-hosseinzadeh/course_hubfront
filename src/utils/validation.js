@@ -135,3 +135,22 @@ export function validatePhone(phone) {
   if (!/^09\d{9}$/.test(value)) return 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود (مثال: ۰۹۱۲۳۴۵۶۷۸۹).'
   return ''
 }
+
+// ---------- فرم نقد و بررسی ----------
+
+export function validateReviewCourse(courseId, courses = []) {
+  if (!courseId) return 'دوره را انتخاب کنید.'
+  if (courses.length && !courses.some((c) => c.id === courseId)) return 'دوره‌ی انتخاب‌شده معتبر نیست.'
+  return ''
+}
+
+export function validateRating(rating) {
+  if (rating === '' || rating === null || rating === undefined) return 'امتیاز را انتخاب کنید.'
+  const n = Number(rating)
+  if (!Number.isInteger(n) || n < 1 || n > 5) return 'امتیاز باید بین ۱ تا ۵ باشد.'
+  return ''
+}
+
+export function validateReviewText(text) {
+  return validateMessage(text, 'متن نظر')
+}

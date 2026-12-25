@@ -7,8 +7,8 @@ import CourseDetails from './pages/CourseDetails'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
-import Placeholder from './pages/Placeholder'
 import Profile from './pages/Profile'
+import Reviews from './pages/Reviews'
 import Search from './pages/Search'
 import Support from './pages/Support'
 
@@ -32,7 +32,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/reviews" element={<Placeholder title="نقد و بررسی دوره‌ها" part="۷" />} />
+          <Route path="/reviews" element={<Reviews />} />
           <Route path="/support" element={<Support />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

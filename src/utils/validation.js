@@ -26,6 +26,33 @@ export function validatePasswordConfirm(password, confirm) {
   return ''
 }
 
+// اعداد فارسی و عربی را به انگلیسی تبدیل می‌کند (کاربر ممکن است با کیبورد فارسی عدد تایپ کند).
+export function toEnglishDigits(value) {
+  return String(value ?? '')
+    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+}
+
+export function validateName(name) {
+  const value = String(name ?? '').trim()
+  if (!value) return 'نام را وارد کنید.'
+  if (value.length < 3) return 'نام باید حداقل ۳ حرف باشد.'
+  if (/\d/.test(toEnglishDigits(value))) return 'نام نباید عدد داشته باشد.'
+  return ''
+}
+
+export const MESSAGE_MIN_LENGTH = 10
+export const MESSAGE_MAX_LENGTH = 500
+
+// متن‌های بلند مثل پیام پشتیبانی و متن نظر
+export function validateMessage(text, label = 'متن پیام') {
+  const value = String(text ?? '').trim()
+  if (!value) return `${label} را بنویسید.`
+  if (value.length < MESSAGE_MIN_LENGTH) return `${label} باید حداقل ${faNumber(MESSAGE_MIN_LENGTH)} کاراکتر باشد.`
+  if (value.length > MESSAGE_MAX_LENGTH) return `${label} حداکثر ${faNumber(MESSAGE_MAX_LENGTH)} کاراکتر است.`
+  return ''
+}
+
 // true اگر هیچ خطایی نباشد
 export function isValid(errors) {
   return Object.values(errors).every((e) => !e)

@@ -36,6 +36,21 @@ input[dir='ltr']::placeholder {
   text-align: right;
 }
 
+/* بخش بالای صفحه‌ی اصلی */
+.hero {
+  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 55%, #db2777 100%);
+  padding-bottom: 4.5rem !important;
+}
+
+/* کارت‌های دسترسی سریع کمی روی بخش بالا می‌نشینند */
+.quick-links {
+  margin-top: -2.5rem;
+}
+
+.category-card {
+  min-height: 150px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hover-lift,
   .hover-lift:hover {

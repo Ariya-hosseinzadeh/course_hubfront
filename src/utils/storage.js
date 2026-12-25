@@ -4,6 +4,7 @@
 export const KEYS = {
   users: 'ch_users',
   session: 'ch_session',
+  reviews: 'ch_reviews',
 }
 
 export function readList(key) {

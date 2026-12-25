@@ -7,6 +7,7 @@ import 'vazirmatn/Vazirmatn-font-face.css'
 import './index.css'
 import App from './App'
 import { AuthProvider } from './context/AuthContext'
+import { ReviewsProvider } from './context/ReviewsContext'
 
 // HashRouter آدرس‌ها را به شکل /#/search می‌سازد؛ این‌طور سایت روی GitHub Pages
 // هم با رفرش صفحه درست کار می‌کند (چون GitHub Pages سرور مسیریابی ندارد).
@@ -14,7 +15,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HashRouter>
       <AuthProvider>
-        <App />
+        <ReviewsProvider>
+          <App />
+        </ReviewsProvider>
       </AuthProvider>
     </HashRouter>
   </StrictMode>,

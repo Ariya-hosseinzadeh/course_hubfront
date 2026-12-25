@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { startTransition, useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { displayName, useAuth } from '../context/AuthContext'
 
 // منوی بالای همه‌ی صفحه‌ها
 const LINKS = [
@@ -10,9 +11,19 @@ const LINKS = [
 ]
 
 export default function Navbar() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
   // باز و بسته شدن منو در موبایل با state ری‌اکت (بدون نیاز به JS بوت‌استرپ)
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+
+  function handleLogout() {
+    close()
+    navigate('/')
+    // خروج و رفتن به خانه با هم انجام شوند؛ وگرنه صفحه‌ی محافظت‌شده‌ی فعلی
+    // قبل از رسیدن به خانه، کاربر را به صفحه‌ی ورود می‌فرستد.
+    startTransition(() => logout())
+  }
 
   return (
     <nav className="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
@@ -41,14 +52,27 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          {/* در بخش ۲ (ورود و ثبت‌نام) این دکمه‌ها به وضعیت ورود کاربر وصل می‌شوند */}
+          {/* اگر کاربر وارد شده باشد نامش و دکمه‌ی خروج، وگرنه دکمه‌های ورود و ثبت‌نام */}
           <div className="d-flex flex-column flex-lg-row gap-2 pb-2 pb-lg-0">
-            <Link className="btn btn-outline-primary" to="/login" onClick={close}>
-              ورود
-            </Link>
-            <Link className="btn btn-primary" to="/login?mode=signup" onClick={close}>
-              ثبت‌نام
-            </Link>
+            {user ? (
+              <>
+                <NavLink className="btn btn-outline-primary" to="/profile" onClick={close}>
+                  👤 {displayName(user)}
+                </NavLink>
+                <button type="button" className="btn btn-light" onClick={handleLogout}>
+                  خروج
+                </button>
+              </>
+            ) : (
+              <>
+                <Link className="btn btn-outline-primary" to="/login" onClick={close}>
+                  ورود
+                </Link>
+                <Link className="btn btn-primary" to="/login?mode=signup" onClick={close}>
+                  ثبت‌نام
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

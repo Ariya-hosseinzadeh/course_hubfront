@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Placeholder from './pages/Placeholder'
+import Profile from './pages/Profile'
 import Search from './pages/Search'
 import Support from './pages/Support'
 
@@ -27,7 +28,7 @@ export default function App() {
             path="/profile"
             element={
               <ProtectedRoute>
-                <Placeholder title="پروفایل کاربر" part="۶" />
+                <Profile />
               </ProtectedRoute>
             }
           />

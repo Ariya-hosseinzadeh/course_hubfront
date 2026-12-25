@@ -24,3 +24,8 @@ export function discountPercent(course) {
   if (!course.originalPrice || course.originalPrice <= course.price) return 0
   return Math.round((1 - course.price / course.originalPrice) * 100)
 }
+
+// رقم‌های یک متن (مثل شماره تلفن) را فارسی می‌کند، بدون اینکه صفر اول حذف شود.
+export function faDigits(text) {
+  return String(text ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])
+}

@@ -105,3 +105,14 @@ export function reservedSeats(courseId) {
     .filter((r) => r.courseId === courseId)
     .reduce((sum, r) => sum + Number(r.seats || 0), 0)
 }
+
+// رزروها و تراکنش‌های یک کاربر، جدیدترین اول
+const newestFirst = (a, b) => new Date(b.date) - new Date(a.date)
+
+export function getUserReservations(userId) {
+  return readList(KEYS.reservations).filter((r) => r.userId === userId).sort(newestFirst)
+}
+
+export function getUserTransactions(userId) {
+  return readList(KEYS.transactions).filter((t) => t.userId === userId).sort(newestFirst)
+}

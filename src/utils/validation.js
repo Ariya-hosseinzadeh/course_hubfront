@@ -115,3 +115,23 @@ export function validateSeats(seats, available = MAX_SEATS) {
   if (n > max) return `حداکثر ${faNumber(max)} صندلی قابل رزرو است.`
   return ''
 }
+
+// ---------- پروفایل ----------
+
+// شماره موبایل ایران را به شکل استاندارد 09xxxxxxxxx برمی‌گرداند
+// (فاصله و خط تیره حذف، رقم فارسی به انگلیسی، +98 یا 0098 به 0 تبدیل می‌شود).
+export function normalizePhone(phone) {
+  let value = toEnglishDigits(phone).replace(/[\s()-]/g, '')
+  if (value.startsWith('+98')) value = '0' + value.slice(3)
+  else if (value.startsWith('0098')) value = '0' + value.slice(4)
+  return value
+}
+
+// شماره تماس اختیاری است؛ اگر وارد شود باید موبایل معتبر باشد.
+export function validatePhone(phone) {
+  const value = normalizePhone(phone)
+  if (!value) return ''
+  if (!/^\d+$/.test(value)) return 'شماره تماس فقط باید رقم داشته باشد.'
+  if (!/^09\d{9}$/.test(value)) return 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود (مثال: ۰۹۱۲۳۴۵۶۷۸۹).'
+  return ''
+}
